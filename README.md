@@ -26,22 +26,22 @@ Cross references such as `@MASTG-TECH-0058` are turned into relative links, so C
 ### Claude Code (plugin)
 
 ```bash
-/plugin marketplace add selimozbas/owasp-mobile-application-security-testing-guide-skill
+/plugin marketplace add selimozbas/mastg-claude-skill
 /plugin install owasp-mobile-application-security-testing-guide@owasp-mobile-application-security-testing-guide
 ```
 
 These are typed inside Claude Code. From a regular terminal, use the CLI instead:
 
 ```bash
-claude plugin marketplace add selimozbas/owasp-mobile-application-security-testing-guide-skill
+claude plugin marketplace add selimozbas/mastg-claude-skill
 claude plugin install owasp-mobile-application-security-testing-guide@owasp-mobile-application-security-testing-guide
 ```
 
 ### Claude Code (manual)
 
 ```bash
-git clone https://github.com/selimozbas/owasp-mobile-application-security-testing-guide-skill.git
-cp -r owasp-mobile-application-security-testing-guide-skill/skills/owasp-mobile-application-security-testing-guide ~/.claude/skills/
+git clone https://github.com/selimozbas/mastg-claude-skill.git
+cp -r mastg-claude-skill/skills/owasp-mobile-application-security-testing-guide ~/.claude/skills/
 ```
 
 ### Claude.ai / Claude Desktop
