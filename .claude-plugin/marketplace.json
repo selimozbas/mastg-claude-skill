@@ -9,7 +9,7 @@
       "name": "owasp-mobile-application-security-testing-guide",
       "source": "./",
       "description": "OWASP Mobile Application Security Testing Guide (MASTG): the OWASP methodology for Android and iOS app security testing, with MASVS and MASWE.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "security",
       "keywords": ["owasp", "mastg", "masvs", "maswe", "mobile-application-security-testing-guide", "android", "ios", "pentest", "security-testing"]
     }

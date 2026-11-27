@@ -1,6 +1,6 @@
 {
   "name": "owasp-mobile-application-security-testing-guide",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OWASP Mobile Application Security Testing Guide (MASTG) as a Claude skill: the OWASP methodology for Android and iOS app security testing, with all MASTG tests, techniques, tools, best practices and demos, plus the MASVS controls and MASWE weaknesses.",
   "author": { "name": "selimozbas", "url": "https://github.com/selimozbas" },
   "homepage": "https://github.com/selimozbas/mastg-claude-skill",
