@@ -30,6 +30,13 @@ Cross references such as `@MASTG-TECH-0058` are turned into relative links, so C
 /plugin install owasp-mobile-application-security-testing-guide@owasp-mobile-application-security-testing-guide
 ```
 
+These are typed inside Claude Code. From a regular terminal, use the CLI instead:
+
+```bash
+claude plugin marketplace add selimozbas/owasp-mobile-application-security-testing-guide-skill
+claude plugin install owasp-mobile-application-security-testing-guide@owasp-mobile-application-security-testing-guide
+```
+
 ### Claude Code (manual)
 
 ```bash
