@@ -1,0 +1,26 @@
+# MASTG-TEST-0249: Runtime Use of Secure Screen Lock Detection APIs
+
+- **platform:** android
+- **type:** dynamic, hooks
+- **maswe:** MASWE-0017
+- **knowledge:** MASTG-KNOW-0001
+
+## Overview
+
+This test is the dynamic counterpart to [MASTG-TEST-0247: References to APIs for Detecting Secure Screen Lock](MASTG-TEST-0247.md).
+
+In this case, we'll look for uses of `KeyguardManager.isDeviceSecure` and `BiometricManager.canAuthenticate` APIs.
+
+## Steps
+
+1. Use [MASTG-TECH-0005: Installing Apps](../../../techniques/android/MASTG-TECH-0005.md) to install the app.
+2. Use [MASTG-TECH-0043: Method Hooking](../../../techniques/android/MASTG-TECH-0043.md) to hook the relevant API calls.
+3. Exercise the app extensively to trigger as many flows as possible and enter sensitive data wherever you can.
+
+## Observation
+
+The output should contain a list of locations where relevant APIs are used.
+
+## Evaluation
+
+The test case fails if an app doesn't use any API to verify the secure screen lock presence.
