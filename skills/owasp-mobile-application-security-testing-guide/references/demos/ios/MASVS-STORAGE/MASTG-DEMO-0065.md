@@ -818,74 +818,7 @@ Invocation of NSLog:
 │      ╎│   0x100009038      bl sym.imp.os_log_type_enabled
 │     ┌───< 0x10000903c      cbz w0, 0x1000090e4
 │     │╎│   0x100009040      mov w0, 0xc
-│     │╎│   0x100009044      mov x1, -1
-│     │╎│   0x100009048      bl sym.imp.swift_slowAlloc
-│     │╎│   0x10000904c      mov x23, x0
-│     │╎│   0x100009050      mov w0, 0x20
-│     │╎│   0x100009054      mov x1, -1
-│     │╎│   0x100009058      bl sym.imp.swift_slowAlloc
-│     │╎│   0x10000905c      mov x24, x0
-│     │╎│   0x100009060      str x0, [x19, 0x58]
-│     │╎│   0x100009064      ldr d0, [x28, 0xe00]
-│     │╎│   0x100009068      str s0, [x23]
-│     │╎│   0x10000906c      add x2, x19, 0x58                         ; int64_t arg3
-│     │╎│   0x100009070      mov x0, 0x4f54                            ; 'TO'
-│     │╎│   0x100009074      movk x0, 0x454b, lsl 16                   ; 'KE'
-│     │╎│   0x100009078      movk x0, 0x3d4e, lsl 32                   ; 'N='
-│     │╎│   0x10000907c      movk x0, 0x3231, lsl 48                   ; '12' ; int64_t arg1
-│     │╎│   0x100009080      mov x1, 0x33                              ; '3'
-│     │╎│   0x100009084      movk x1, 0xe900, lsl 48                   ; int64_t arg2
-│     │╎│   0x100009088      bl sym.func.10000d18c
-│     │╎│   0x10000908c      stur x0, [x23, 4]
-│     │╎│   0x100009090      adrp x0, sym.__mh_execute_header          ; 0x100000000
-│     │╎│   0x100009094      add x0, x0, 0
-│     │╎│   0x100009098      adrp x3, section.15.__TEXT.__oslogstring  ; 0x100010000
-│     │╎│   0x10000909c      add x3, x3, 0x280
-│     │╎│   0x1000090a0      mov x1, x21
-│     │╎│   0x1000090a4      mov x2, x22
-│     │╎│   0x1000090a8      mov x4, x23
-│     │╎│   0x1000090ac      mov w5, 0xc
-│     │╎│   0x1000090b0      bl sym.imp._os_log_impl
-│     │╎│   0x1000090b4      add x2, x26, 8
-│     │╎│   0x1000090b8      mov x0, x24
-│     │╎│   0x1000090bc      mov w1, 1
-│     │╎│   0x1000090c0      bl sym.imp.swift_arrayDestroy
-│     │╎│   0x1000090c4      mov x0, x24
-│     │╎│   0x1000090c8      mov x1, -1
-│     │╎│   0x1000090cc      mov x2, -1
-│     │╎│   0x1000090d0      bl sym.imp.swift_slowDealloc
-│     │╎│   0x1000090d4      mov x0, x23
-│     │╎│   0x1000090d8      mov x1, -1
-│     │╎│   0x1000090dc      mov x2, -1
-│     │╎│   0x1000090e0      bl sym.imp.swift_slowDealloc
-│     │╎│   ; CODE XREF from sym.func.1000086f4 @ 0x10000903c(x)
-│     └───> 0x1000090e4      bl sym.imp.objc_release_x21
-│      ╎│   0x1000090e8      bl sym os.Logger.logObject.OS_._...C0Cvg  ; sym.imp.os.Logger.logObject.OS_._...C0Cvg
-│      ╎│   0x1000090ec      mov x21, x0
-│      ╎│   0x1000090f0      bl sym os_log_type_t...0A0E5errorABvgZ    ; sym.imp.os_log_type_t...0A0E5errorABvgZ
-│      ╎│   0x1000090f4      and w22, w0, 0xff
-│      ╎│   0x1000090f8      mov x0, x21
-│      ╎│   0x1000090fc      mov x1, x22
-│      ╎│   0x100009100      bl sym.imp.os_log_type_enabled
-│     ┌───< 0x100009104      cbz w0, 0x1000091b0
-│     │╎│   0x100009108      mov w0, 0xc
-│     │╎│   0x10000910c      mov x1, -1
-│     │╎│   0x100009110      bl sym.imp.swift_slowAlloc
-│     │╎│   0x100009114      mov x23, x0
-│     │╎│   0x100009118      mov w0, 0x20
-│     │╎│   0x10000911c      mov x1, -1
-│     │╎│   0x100009120      bl sym.imp.swift_slowAlloc
-│     │╎│   0x100009124      mov x24, x0
-│     │╎│   0x100009128      str x0, [x19, 0x58]
-│     │╎│   0x10000912c      adrp x8, 0x10000d000
-│     │╎│   0x100009130      ldr d0, [x8, 0xe08]
-│     │╎│   0x100009134      str s0, [x23]
-│     │╎│   0x100009138      add x2, x19, 0x58                         ; int64_t arg3
-│     │╎│   0x10000913c      mov x0, 0x4f54                            ; 'TO'
-│     │╎│   0x100009140      movk x0, 0x454b, lsl 16                   ; 'KE'
-│     │╎│   0x100009144      movk x0, 0x3d4e, lsl 32                   ; 'N='
-│     │╎│   0x100009148      movk x0, 0x3231, lsl 48                   ; '12' ; int64_t arg1
-│     │╎│   0x10000914c      mov x1, 0x33
+│     │╎│   0x100009044
 ```
 *[`function.asm` truncated at 40 KB; see upstream]*
 

@@ -570,39 +570,7 @@ struct MastgTest {
 │   ╎╎╎││   0x1000047d4      adrp x0, sym.imp.swift_getObjCClassMetadata ; 0x10000d000
 │   ╎╎╎││   0x1000047d8      add x0, x0, 0xbf8
 │   ╎╎╎││   0x1000047dc      mov x1, 0
-│   ╎╎╎││   0x1000047e0      and w2, w8, 1
-│   ╎╎╎││   0x1000047e4      bl sym _builtinStringLiteral.utf8CodeUnitCount.isASCII__String: Builtin.Word, B...cfC ; sym.imp._builtinStringLiteral.utf8CodeUnitCount.isASCII__String:_Builtin.Word__B...cfC
-│   ╎╎╎││   0x1000047e8      sub x8, x29, 0x128
-│   ╎╎╎││   0x1000047ec      stur x1, [x8, -0x100]
-│   ╎╎╎││   0x1000047f0      bl sym DefaultStringInterpolation.appendLiteral...SSF ; sym.imp.DefaultStringInterpolation.appendLiteral...SSF
-│   ╎╎╎││   0x1000047f4      sub x8, x29, 0x30
-│   ╎╎╎││   0x1000047f8      ldur x20, [x8, -0x100]
-│   ╎╎╎││   0x1000047fc      sub x8, x29, 0x128
-│   ╎╎╎││   0x100004800      ldur x0, [x8, -0x100]                     ; void *arg0
-│   ╎╎╎││   0x100004804      bl sym.imp.swift_bridgeObjectRelease      ; void swift_bridgeObjectRelease(void *arg0)
-│   ╎╎╎││   0x100004808      ldur x8, [x29, -0xa0]
-│   ╎╎╎││   0x10000480c      sub x9, x29, 0x110
-│   ╎╎╎││   0x100004810      stur x8, [x9, -0x100]
-│   ╎╎╎││   0x100004814      ldur x0, [x29, -0x98]                     ; void *arg0
-│   ╎╎╎││   0x100004818      sub x8, x29, 0x118
-│   ╎╎╎││   0x10000481c      stur x0, [x8, -0x100]
-│   ╎╎╎││   0x100004820      bl sym.imp.swift_bridgeObjectRetain       ; void *swift_bridgeObjectRetain(void *arg0)
-│   ╎╎╎││   0x100004824      sub x8, x29, 0x120
-│   ╎╎╎││   0x100004828      ldur x0, [x8, -0x100]                     ; void *arg0
-│   ╎╎╎││   0x10000482c      bl sym ...ss26DefaultStringInterpolationVWOh ; sym....ss26DefaultStringInterpolationVWOh
-│   ╎╎╎││   0x100004830      sub x8, x29, 0x118
-│   ╎╎╎││   0x100004834      ldur x1, [x8, -0x100]
-│   ╎╎╎││   0x100004838      sub x8, x29, 0x110
-│   ╎╎╎││   0x10000483c      ldur x0, [x8, -0x100]
-│   ╎╎╎││   0x100004840      bl sym stringInterpolation__String...cfC  ; sym.imp.stringInterpolation__String...cfC
-│   ╎╎╎││   0x100004844      sub x8, x29, 0x28
-│   ╎╎╎││   0x100004848      ldur x8, [x8, -0x100]
-│   ╎╎╎││   0x10000484c      sub x9, x29, 0x108
-│   ╎╎╎││   0x100004850      stur x1, [x9, -0x100]
-│   ╎╎╎││   0x100004854      blr x8
-│   ╎╎╎││   0x100004858      sub x8, x29, 0x108
-│   ╎╎╎││   0x10000485c      ldur x0, [x8, -0x100]                     ; void *arg0
-│   ╎╎╎││   0x100004860      bl sym.imp.swift_brid
+│   ╎╎╎││   0x1000047e0
 ```
 *[`function.asm` truncated at 40 KB; see upstream]*
 

@@ -55,11 +55,13 @@ Current MASTG tests, grouped by platform and MASVS category. Each test is tied t
 | [MASTG-TEST-0233](../tests/android/MASVS-NETWORK/MASTG-TEST-0233.md) | Hardcoded HTTP URLs | static, code | MASWE-0026 | active |
 | [MASTG-TEST-0234](../tests/android/MASVS-NETWORK/MASTG-TEST-0234.md) | Missing Implementation of Server Hostname Verification with SSLSockets | static, code | MASWE-0027 | active |
 | [MASTG-TEST-0235](../tests/android/MASVS-NETWORK/MASTG-TEST-0235.md) | Android App Configurations Allowing Cleartext Traffic | static, code | MASWE-0026 | active |
+| [MASTG-TEST-0236](../tests/android/MASVS-NETWORK/MASTG-TEST-0236.md) | Cleartext Traffic Observed on the Network | dynamic, network | MASWE-0026 | active |
 | [MASTG-TEST-0237](../tests/android/MASVS-NETWORK/MASTG-TEST-0237.md) | Cross-Platform Framework Configurations Allowing Cleartext Traffic | static, code | MASWE-0026 | placeholder |
 | [MASTG-TEST-0238](../tests/android/MASVS-NETWORK/MASTG-TEST-0238.md) | Runtime Use of Network APIs Transmitting Cleartext Traffic | dynamic, hooks | MASWE-0026 | placeholder |
 | [MASTG-TEST-0239](../tests/android/MASVS-NETWORK/MASTG-TEST-0239.md) | Using low-level APIs (e.g. Socket) to set up a custom HTTP connection | static, code | MASWE-0026 | placeholder |
 | [MASTG-TEST-0242](../tests/android/MASVS-NETWORK/MASTG-TEST-0242.md) | Missing Certificate Pinning in Network Security Configuration | static, code | MASWE-0028 | active |
 | [MASTG-TEST-0243](../tests/android/MASVS-NETWORK/MASTG-TEST-0243.md) | Expired Certificate Pins in the Network Security Configuration | static, code | MASWE-0028 | active |
+| [MASTG-TEST-0244](../tests/android/MASVS-NETWORK/MASTG-TEST-0244.md) | Missing Certificate Pinning in Network Traffic | dynamic, network | MASWE-0028 | active |
 | [MASTG-TEST-0282](../tests/android/MASVS-NETWORK/MASTG-TEST-0282.md) | Unsafe Custom Trust Evaluation | static, code, manual | MASWE-0027 | active |
 | [MASTG-TEST-0283](../tests/android/MASVS-NETWORK/MASTG-TEST-0283.md) | Incorrect Implementation of Server Hostname Verification | static, code, manual | MASWE-0027 | active |
 | [MASTG-TEST-0284](../tests/android/MASVS-NETWORK/MASTG-TEST-0284.md) | Incorrect SSL Error Handling in WebViews | static, code, manual | MASWE-0027 | active |

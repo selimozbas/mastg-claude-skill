@@ -56,7 +56,8 @@ IMG_MD_RE = re.compile(r"!\[([^\]]*)\]\([^)]*\)(\{[^}]*\})?")
 IMG_HTML_RE = re.compile(r"<img\b[^>]*?>", re.I)
 ALT_RE = re.compile(r'alt="([^"]*)"', re.I)
 REF_RE = re.compile(r"@(MASTG-(?:TEST|TECH|TOOL|KNOW|BEST|DEMO|APP)-\d{4}|MASWE-\d{4}|MASVS-[A-Z]+(?:-\d+)?)\b")
-INCLUDE_RE = re.compile(r"^([ \t]*)\{\{\s*([^}]+?)\s*\}\}[ \t]*$", re.M)
+INCLUDE_RE = re.compile(r"^([ \t]*)\{\{\s*([^}]+?)\s*\}\}[ \t]*$")
+FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
 DOC_LINK_RE = re.compile(r"\]\((?:\.\./)+Document/([^)#\s]+\.md)(#[^)\s]*)?\)")
 SECTION_INDEX_RE = re.compile(r"\]\((?:\.\./)+(tests|tests-beta|techniques|tools|knowledge|best-practices|demos|apps)/index\.md\)")
 SECTION_INDEX = {"tests": "tests.md", "tests-beta": "tests.md", "techniques": "techniques.md", "tools": "tools.md",
@@ -143,6 +144,13 @@ class Builder:
         self.guide_files: dict[str, Path] = {}
 
     # ---------- collection ----------
+    def register(self, item: Item, src: Path | None = None):
+        prev = self.items.get(item.id)
+        if prev is not None:
+            sys.exit(f"error: duplicate id {item.id}: {prev.dest} and {item.dest}"
+                     + (f" (from {src})" if src else ""))
+        self.items[item.id] = item
+
     def add(self, kind: str, src: Path, dest: Path, meta_keys: list[str], body_override: str | None = None):
         text = src.read_text(encoding="utf-8")
         meta, body = parse_front(text)
@@ -153,7 +161,7 @@ class Builder:
         ident = meta.get("id") or src.stem
         title = meta.get("title", ident).strip()
         item = Item(ident, kind, title, dest, meta)
-        self.items[ident] = item
+        self.register(item, src)
         header = f"# {ident}: {title}\n\n"
         mb = front_block(meta, meta_keys)
         if mb:
@@ -198,36 +206,67 @@ class Builder:
             text = src.read_text(encoding="utf-8")
             meta, body = parse_front(text)
             item = Item(src.stem, "masvs", src.stem, Path("references/masvs/controls") / src.name, meta)
-            self.items[src.stem] = item
+            self.register(item, src)
             self.pending.append((item, body))
 
-    def inline_includes(self, demo_dir: Path, body: str) -> str:
+    def safe_include(self, base: Path, p: str) -> Path | None:
+        """Resolve an include path; only files inside the MASTG checkout are allowed."""
+        f = (base / p).resolve()
+        if not f.is_relative_to(self.mastg):
+            print(f"warning: include {p!r} in {base} points outside the MASTG checkout; skipped", file=sys.stderr)
+            return None
+        return f if f.is_file() else None
 
-        def repl(m: re.Match) -> str:
+    def inline_includes(self, demo_dir: Path, body: str) -> str:
+        """Expand mkdocs '{{ file # file }}' include lines, outside fenced code only.
+
+        A line is expanded only if at least one of its parts is an existing file inside the
+        MASTG checkout, so template syntax such as '{{ .Values.key }}' is left as it is.
+        """
+
+        def expand(m: re.Match) -> str | None:
             indent = m.group(1)
             parts = [p.strip() for p in m.group(2).split("#") if p.strip()]
+            files = [(p, self.safe_include(demo_dir, p)) for p in parts]
+            if not any(f for _, f in files):
+                return None
             blocks = []
-            for p in parts:
-                f = (demo_dir / p)
+            for p, f in files:
                 name = os.path.normpath(p)
-                if not f.exists():
+                if f is None:
                     blocks.append(f"*[File `{name}` not found upstream]*")
                     continue
                 if f.suffix.lower() not in DEMO_TEXT_EXT and f.suffix != "":
                     blocks.append(f"*[Binary file `{name}` omitted]*")
                     continue
-                data = f.read_text(encoding="utf-8", errors="replace")
+                raw = f.read_bytes()
                 note = ""
-                if len(data.encode()) > MAX_INLINE:
-                    data = data[:MAX_INLINE]
+                if len(raw) > MAX_INLINE:
+                    raw = raw[:MAX_INLINE]
                     note = f"\n*[`{name}` truncated at {MAX_INLINE // 1000} KB; see upstream]*"
-                fence = "````" if "```" in data else "```"
+                data = raw.decode("utf-8", errors="ignore" if note else "replace")
+                longest = max((len(r) for r in re.findall(r"`+", data)), default=0)
+                fence = "`" * max(3, longest + 1)
                 lang = LANG.get(f.suffix.lower(), "")
                 blocks.append(f"**`{Path(name).name}`**\n\n{fence}{lang}\n{data.rstrip()}\n{fence}{note}")
             text = "\n\n".join(blocks)
             return "\n".join(indent + line if line else line for line in text.splitlines())
 
-        return INCLUDE_RE.sub(repl, body)
+        out, fence = [], None
+        for line in body.split("\n"):
+            fm = FENCE_RE.match(line)
+            if fm:
+                marker = fm.group(1)
+                if fence is None:
+                    fence = marker
+                elif marker[0] == fence[0] and len(marker) >= len(fence):
+                    fence = None
+                out.append(line)
+                continue
+            m = INCLUDE_RE.match(line) if fence is None else None
+            new = expand(m) if m else None
+            out.append(line if new is None else new)
+        return "\n".join(out)
 
     def collect_guide(self):
         for src in sorted((self.mastg / "Document").glob("0x*.md")):
@@ -245,7 +284,7 @@ class Builder:
                 dest = Path("references/masvs") / name
                 cat = re.sub(r"^\d+-", "", src.stem)
                 if cat in MASVS_CATEGORIES:
-                    self.items[cat] = Item(cat, "masvs-cat", cat, dest)
+                    self.register(Item(cat, "masvs-cat", cat, dest), src)
                 self.pending.append((Item(src.stem, "masvs-doc", src.stem, dest), src.read_text(encoding="utf-8")))
 
     # ---------- writing ----------
@@ -301,23 +340,32 @@ class Builder:
         (SKILL / idx).parent.mkdir(parents=True, exist_ok=True)
         (SKILL / idx).write_text("\n".join(lines), encoding="utf-8")
 
+    @staticmethod
+    def check_indexed(name: str, items: list[Item], placed: set[str]):
+        missing = sorted(i.id for i in items if i.id not in placed)
+        if missing:
+            sys.exit(f"error: {name} would leave out {', '.join(missing)} (unknown platform/category folder)")
+
     def lst(self, v) -> str:
         return ", ".join(v) if isinstance(v, list) else (v or "")
 
     def build_indexes(self):
         I = Path("references/index/x.md")
         # tests v2
-        secs = []
+        secs, placed = [], set()
         for plat in ("android", "ios"):
             for cat in MASVS_CATEGORIES:
                 rows = []
                 for t in self.by_kind("test"):
-                    if t.meta.get("platform") == plat and f"/{cat}/" in t.dest.as_posix():
+                    # Group by the upstream folder: some tests have platform "network" in frontmatter.
+                    if t.dest.parts[2] == plat and t.dest.parts[3] == cat:
                         status = t.meta.get("status", "") or "active"
                         rows.append([self.link(I, t), esc(t.title), self.lst(t.meta.get("type")),
                                      self.lst(t.meta.get("maswe")), status])
+                        placed.add(t.id)
                 secs.append((f"{plat.capitalize() if plat == 'android' else 'iOS'} — {cat}",
                              ["ID", "Test", "Type", "MASWE", "Status"], rows))
+        self.check_indexed("tests.md", self.by_kind("test"), placed)
         self.write_index("tests.md", "MASTG Tests (v2)",
                          "Current MASTG tests, grouped by platform and MASVS category. Each test is tied to a "
                          "MASWE weakness. `placeholder` tests only describe intent; prefer `active` ones and fall "
@@ -327,7 +375,7 @@ class Builder:
         for plat in ("android", "ios"):
             rows = [[self.link(I, t), esc(t.title), self.lst(t.meta.get("masvs_v2_id")),
                      t.meta.get("status", "") or "active", self.lst(t.meta.get("covered_by"))]
-                    for t in self.by_kind("test-v1") if t.meta.get("platform") == plat]
+                    for t in self.by_kind("test-v1") if t.dest.parts[2] == plat]
             secs.append(("Android" if plat == "android" else "iOS", ["ID", "Test", "MASVS v2", "Status", "Covered by"], rows))
         self.write_index("tests-v1.md", "MASTG Tests (v1, legacy)",
                          "Original MASTG v1 tests. Most are deprecated and replaced by v2 tests (see the "
@@ -362,7 +410,7 @@ class Builder:
         for cat in MASVS_CATEGORIES:
             rows = [[self.link(I, w), esc(w.title), self.lst(w.meta.get("platform")), self.lst(w.meta.get("profiles")),
                      w.meta.get("status", "") or "new"]
-                    for w in self.by_kind("maswe") if f"/{cat}/" in w.dest.as_posix()]
+                    for w in self.by_kind("maswe") if w.dest.parts[2] == cat]
             secs.append((cat, ["ID", "Weakness", "Platform", "Profiles", "Status"], rows))
         self.write_index("maswe.md", "MASWE — Mobile Application Security Weakness Enumeration",
                          "Weaknesses that MASTG v2 tests check for, grouped by MASVS category.", secs)
@@ -389,6 +437,13 @@ def main() -> None:
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     mastg, maswe, masvs = (Path(a).resolve() for a in sys.argv[1:])
+    expected = {"mastg": (mastg, ["tests-beta", "techniques", "tools", "knowledge", "Document"]),
+                "maswe": (maswe, ["weaknesses"]), "masvs": (masvs, ["controls", "Document"])}
+    for label, (path, subdirs) in expected.items():
+        missing = [d for d in subdirs if not (path / d).is_dir()]
+        if missing:
+            sys.exit(f"error: {path} doesn't look like the {label} repository (missing {', '.join(missing)}). "
+                     "Arguments must be in the order: mastg maswe masvs")
     if REFS.exists():
         shutil.rmtree(REFS)
     b = Builder(mastg, maswe, masvs)
@@ -403,10 +458,12 @@ def main() -> None:
              f"{s.get('test-v1', 0)} v1 tests, {s.get('technique', 0)} techniques, {s.get('tool', 0)} tools, "
              f"{s.get('knowledge', 0)} knowledge articles, {s.get('best', 0)} best practices, {s.get('demo', 0)} demos, "
              f"{s.get('app', 0)} reference apps, {s.get('maswe', 0)} MASWE weaknesses, {s.get('masvs', 0)} MASVS controls.\n{STATS_END}")
-    skill_md = SKILL / "SKILL.md"
-    text = skill_md.read_text(encoding="utf-8")
-    text = re.sub(re.escape(STATS_START) + ".*?" + re.escape(STATS_END), lambda _: stats, text, flags=re.S)
-    skill_md.write_text(text, encoding="utf-8")
+    for md in (SKILL / "SKILL.md", ROOT / "README.md"):
+        text = md.read_text(encoding="utf-8")
+        text, n = re.subn(re.escape(STATS_START) + ".*?" + re.escape(STATS_END), lambda _: stats, text, flags=re.S)
+        if n != 1:
+            sys.exit(f"error: expected one {STATS_START} ... {STATS_END} block in {md}, found {n}")
+        md.write_text(text, encoding="utf-8")
 
     (ROOT / "UPSTREAM_VERSION").write_text(
         f"mastg: https://github.com/OWASP/mastg {git_rev(mastg)}\n"

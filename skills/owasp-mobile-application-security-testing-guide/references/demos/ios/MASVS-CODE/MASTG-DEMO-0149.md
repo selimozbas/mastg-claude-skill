@@ -1142,30 +1142,7 @@ restoreToDisk builds a path and writes contents:
 │  ╎        0x00007790      bl sym.imp._builtinStringLiteral.utf8CodeUnitCount.isASCII__String:_Builtin.Word__B_...cfC_ ; _builtinStringLiteral.utf8CodeUnitCount.isASCII__String: Builtin.Word, B(...cfC)
 │  ╎        0x00007794      str x1, [arg_28h]
 │  ╎        0x00007798      bl sym.imp.DefaultStringInterpolation.appendLiteral_...SSF_ ; DefaultStringInterpolation.appendLiteral(...SSF)
-│  ╎        0x0000779c      ldr x0, [arg_28h]                          ; void *arg0
-│  ╎        0x000077a0      bl sym.imp.swift_bridgeObjectRelease       ; void swift_bridgeObjectRelease(void *arg0)
-│  ╎        0x000077a4      ldur x8, [x29, -0x48]
-│  ╎        0x000077a8      str x8, [arg_40h]
-│  ╎        0x000077ac      ldur x0, [x29, -0x40]                      ; void *arg0
-│  ╎        0x000077b0      str x0, [arg_38h]
-│  ╎        0x000077b4      bl sym.imp.swift_bridgeObjectRetain        ; void *swift_bridgeObjectRetain(void *arg0)
-│  ╎        0x000077b8      ldr x0, [arg_30h]                          ; void *arg1
-│  ╎        0x000077bc      bl sym....ss26DefaultStringInterpolationVWOh ; func.00009098
-│  ╎        0x000077c0      ldr x1, [arg_38h]
-│  ╎        0x000077c4      ldr x0, [arg_40h]
-│  ╎        0x000077c8      bl sym.imp.stringInterpolation__String_...cfC_ ; stringInterpolation__String(...cfC)
-│  ╎        0x000077cc      mov x2, x0
-│  ╎        0x000077d0      ldr x0, [var_48h]
-│  ╎        0x000077d4      str x2, [arg_50h]
-│  ╎        0x000077d8      str x1, [arg_58h]
-│  ╎        0x000077dc      bl sym.imp.swift_errorRelease
-│  ╎        0x000077e0      ldr x0, [var_48h]
-│  ╎        0x000077e4      bl sym.imp.swift_errorRelease
-│  ╎        0x000077e8      ldr x0, [arg_50h]
-│  ╎        0x000077ec      ldr x1, [arg_58h]
-│  ╎        0x000077f0      str x0, [arg_178h]
-│  ╎        0x000077f4      str x1, [arg_180h]
-└  └──────< 0x000077f8      b 0x7694
+│  ╎        0x0000779c      ldr x0, [arg_28h]
 ```
 *[`decodeInsecurely.asm` truncated at 40 KB; see upstream]*
 
@@ -1732,79 +1709,7 @@ restoreToDisk builds a path and writes contents:
 │ │╎│││││   0x00006e64      ldur x0, [x8, -0x100]                      ; void *arg1
 │ │╎│││││   0x00006e68      bl sym....ss26DefaultStringInterpolationVWOh ; func.00009098
 │ │╎│││││   0x00006e6c      sub x8, x29, 0x138
-│ │╎│││││   0x00006e70      ldur x1, [x8, -0x100]
-│ │╎│││││   0x00006e74      sub x8, x29, 0x130
-│ │╎│││││   0x00006e78      ldur x0, [x8, -0x100]
-│ │╎│││││   0x00006e7c      bl sym.imp.stringInterpolation__String_...cfC_ ; stringInterpolation__String(...cfC)
-│ │╎│││││   0x00006e80      mov x2, x0
-│ │╎│││││   0x00006e84      sub x8, x29, 0xe8
-│ │╎│││││   0x00006e88      ldur x0, [x8, -0x100]                      ; void *arg1
-│ │╎│││││   0x00006e8c      sub x8, x29, 0x128
-│ │╎│││││   0x00006e90      stur x2, [x8, -0x100]
-│ │╎│││││   0x00006e94      mov x2, x1                                 ; int64_t arg_30h
-│ │╎│││││   0x00006e98      sub x8, x29, 0xf0
-│ │╎│││││   0x00006e9c      ldur x1, [x8, -0x100]                      ; int64_t arg2
-│ │╎│││││   0x00006ea0      sub x8, x29, 0x120
-│ │╎│││││   0x00006ea4      stur x2, [x8, -0x100]
-│ │╎│││││   0x00006ea8      bl sym.Foundation.Data._Representation_...Oe_ ; func.000090c0
-│ │╎│││││   0x00006eac      sub x8, x29, 0xc8
-│ │╎│││││   0x00006eb0      ldur x0, [x8, -0x100]                      ; void *arg0
-│ │╎│││││   0x00006eb4      bl sym.imp.swift_bridgeObjectRelease       ; void swift_bridgeObjectRelease(void *arg0)
-│ │╎│││││   0x00006eb8      sub x8, x29, 8
-│ │╎│││││   0x00006ebc      ldur x8, [x8, -0x100]
-│ │╎│││││   0x00006ec0      sub x9, x29, 0x10
-│ │╎│││││   0x00006ec4      ldur x0, [x9, -0x100]
-│ │╎│││││   0x00006ec8      ldur x1, [x29, -0xf0]
-│ │╎│││││   0x00006ecc      ldr x8, [x8, 8]
-│ │╎│││││   0x00006ed0      blr x8
-│ │╎│││││   0x00006ed4      sub x8, x29, 0x128
-│ │╎│││││   0x00006ed8      ldur x0, [x8, -0x100]
-│ │╎│││││   0x00006edc      sub x8, x29, 0x120
-│ │╎│││││   0x00006ee0      ldur x1, [x8, -0x100]
-│ │╎│││││   0x00006ee4      sub x8, x29, 0x118
-│ │╎│││││   0x00006ee8      stur x0, [x8, -0x100]
-│ │╎│││││   0x00006eec      sub x8, x29, 0x110
-│ │╎│││││   0x00006ef0      stur x1, [x8, -0x100]
-│ ────────< 0x00006ef4      b 0x6f54
-│ │╎│││││   ; CODE XREF from func.00006644 @ 0x6c54(x)
-│ ────────> 0x00006ef8      b 0x6c5c
-│ │╎│││││   ; CODE XREF from func.00006644 @ 0x6c58(x)
-│ ────────> 0x00006efc      sub x0, x29, 0xb0                          ; void *arg1
-│ │╎│││││   0x00006f00      bl sym....sSSSgWOh                         ; func.00008b3c
-│ ────────< 0x00006f04      b 0x6c5c
-│ │╎│││││   ; CODE XREFS from func.00006644 @ 0x6838(x), 0x68f4(x)
-│ │╎└└────> 0x00006f08      mov x8, 0
-│ │╎  │││   0x00006f0c      mov x9, x8
-│ │╎  │││   0x00006f10      sub x10, x29, 0x78
-│ │╎  │││   0x00006f14      stur x9, [x10, -0x100]
-│ │╎  │││   0x00006f18      sub x9, x29, 0x70
-│ │╎  │││   0x00006f1c      stur x8, [x9, -0x100]
-│ │└──────< 0x00006f20      b 0x6960
-│ │   │││   ; CODE XREFS from func.00006644 @ 0x67e8(x), 0x69c8(x), 0x6a80(x)
-│ └───└└──> 0x00006f24      adrp x0, sym.imp.swift_getOpaqueTypeConformance2 ; 0x1a000
-│       │   0x00006f28      add x0, x0, 0x4e0                          ; 0x1a4e0 ; "No session payload in the URL.\nExpected mastgtest://import?session=<base64 archive>."
-│       │   0x00006f2c      mov w8, 0x54                               ; 'T'
-│       │   0x00006f30      mov x1, x8
-│       │   0x00006f34      mov w8, 1
-│       │   0x00006f38      and w2, w8, 1
-│       │   0x00006f3c      bl sym.imp._builtinStringLiteral.utf8CodeUnitCount.isASCII__String:_Builtin.Word__B_...cfC_ ; _builtinStringLiteral.utf8CodeUnitCount.isASCII__String: Builtin.Word, B(...cfC)
-│       │   0x00006f40      sub x8, x29, 0x118
-│       │   0x00006f44      stur x0, [x8, -0x100]
-│       │   0x00006f48      sub x8, x29, 0x110
-│       │   0x00006f4c      stur x1, [x8, -0x100]
-│      ┌──< 0x00006f50      b 0x6f54
-│      ││   ; CODE XREFS from func.00006644 @ 0x6ef4(x), 0x6f50(x)
-│ ─────└──> 0x00006f54      sub x8, x29, 0x118
-│       │   0x00006f58      ldur x0, [x8, -0x100]
-│       │   0x00006f5c      sub x8, x29, 0x110
-│       │   0x00006f60      ldur x1, [x8, -0x100]
-│       │   0x00006f64      sub sp, x29, 0x20
-│       │   0x00006f68      ldp x29, x30, [var_20h]
-│       │   0x00006f6c      ldp x20, x19, [var_10h]
-│       │   0x00006f70      ldp x22, x21, [sp], 0x30
-│       │   0x00006f74      ret
-│       │   ; CODE XREF from func.00006644 @ 0x6898(x)
-└       └─> 0x00006f78      brk 1
+│ │╎│││││   0x000
 ```
 *[`importSharedSession.asm` truncated at 40 KB; see upstream]*
 

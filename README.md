@@ -4,9 +4,13 @@ The **OWASP Mobile Application Security Testing Guide (MASTG)** packaged as a [C
 
 It gives Claude the complete OWASP methodology for Android and iOS app security testing, together with the two standards it is built on:
 
-- **MASTG**: 202 v2 tests plus the 92 legacy v1 tests, 169 techniques, 137 tools, 142 knowledge articles, 75 best practices, 159 demos (code, scripts and output inlined), 29 reference apps, and the guide chapters
+- **MASTG**: v2 tests plus the legacy v1 tests, techniques, tools, knowledge articles, best practices, demos (code, scripts and output inlined), reference apps, and the guide chapters
 - **MASVS** (Mobile Application Security Verification Standard): all v2 controls and category chapters
-- **MASWE** (Mobile Application Security Weakness Enumeration): all 78 weaknesses
+- **MASWE** (Mobile Application Security Weakness Enumeration): all weaknesses
+
+<!-- BEGIN GENERATED STATS -->
+This build: 202 v2 tests (188 written, the rest placeholders), 92 v1 tests, 169 techniques, 137 tools, 142 knowledge articles, 75 best practices, 159 demos, 29 reference apps, 78 MASWE weaknesses, 24 MASVS controls.
+<!-- END GENERATED STATS -->
 
 Cross references such as `@MASTG-TECH-0058` are turned into relative links, so Claude can follow a test to the techniques, tools and fixes it uses. Claude loads only the files a task needs, so the full guide doesn't fill the context window.
 
